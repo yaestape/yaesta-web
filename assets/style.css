@@ -327,3 +327,11 @@ details.cotd{display:flex;flex-direction:column}
  .g5 h3{font-size:17px!important}
  .g5>.card p{font-size:14px!important}
 }
+
+.wal{display:flex;flex-direction:column;gap:12px;align-items:center}
+.wal-r{display:flex;gap:clamp(12px,2.4vw,28px);justify-content:center;align-items:flex-start}
+.wal figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;width:clamp(140px,22vw,250px)}
+.wal img{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}
+.wal figcaption{font-size:13px;font-weight:600;color:#D9DEEB}
+.wal figure:first-child{transform:rotate(-2deg)}.wal figure:last-child{transform:rotate(2deg) translateY(16px)}
+@media(max-width:940px){.wal figure{width:min(44vw,230px)}}
