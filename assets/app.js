@@ -12,3 +12,18 @@ var wa=f.getAttribute('data-wa');
 var url=wa?('https://wa.me/'+wa+'?text='+encodeURIComponent(msg)):('mailto:hola@yaesta.pe?subject='+encodeURIComponent('Cotización: '+d.get('serv'))+'&body='+encodeURIComponent(msg));
 var ok=document.getElementById('f-ok');if(ok)ok.hidden=false;window.location.href=url})}
 })();
+(function(){
+var cta=document.getElementById('cta-fijo'),hero=document.getElementById('inicio'),fin=document.querySelector('.final'),hdr=document.querySelector('.hdr');
+var heroOut=!hero,finIn=false;
+function upd(){if(cta)cta.classList.toggle('show',heroOut&&!finIn)}
+if('IntersectionObserver' in window){
+ if(hero)new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd()},{threshold:0}).observe(hero);
+ if(fin)new IntersectionObserver(function(es){finIn=es[0].isIntersecting;upd()},{threshold:.35}).observe(fin);
+}else{heroOut=true}
+upd();
+if(hdr){var p=document.createElement('div');p.className='prog';p.setAttribute('aria-hidden','true');hdr.appendChild(p);
+ var t=false;function pr(){var h=document.documentElement.scrollHeight-innerHeight;p.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';t=false}
+ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(pr)}},{passive:true});pr()}
+var links=[].slice.call(document.querySelectorAll('.nav a.l[href^="/#"]'));
+if(links.length&&'IntersectionObserver' in window){var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(2);var s=document.getElementById(id);if(s){map[id]=a;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-40% 0px -55% 0px'}).observe(s)}})}
+})();
