@@ -4,7 +4,8 @@ if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');
 n.addEventListener('click',function(e){if(e.target.closest('a'))n.classList.remove('open');b.setAttribute('aria-expanded',false)})}
 var els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
-document.querySelectorAll('[data-serv]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-serv');if(s)s.value=a.getAttribute('data-serv')})});
+document.querySelectorAll('[data-serv]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-serv');if(s)s.value=a.getAttribute('data-serv');var d=document.getElementById('cotizar');if(d&&d.tagName==='DETAILS')d.open=true})});
+if(location.hash==='#cotizar'){var dd=document.getElementById('cotizar');if(dd&&dd.tagName==='DETAILS')dd.open=true}
 var f=document.getElementById('cotiza');
 if(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
 var msg='Hola YaEstá, quiero cotizar: '+d.get('serv')+'.\nNombre: '+d.get('nombre')+'\nTeléfono: '+d.get('tel')+'\nCondominio / edificio: '+d.get('cond')+'\nDetalle: '+(d.get('det')||'-');
