@@ -1,0 +1,1 @@
+window.YAESTA_ENDPOINT="https://default50751b32354a4fe1a5da7ea9e162be.18.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/af7f838a71454f2dae9ab42e22eeb6c7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=y1EHYyjqa4Mi2evP9oVeKlcU4b9s4hmoaimuLFJFDDE";
