@@ -308,7 +308,7 @@ p,.club>span,.club .chk span,.howto li,.sheet li,.ben div,.note span,.tl li>div>
   <div class="hero">
     <p class="mono">Lavandería con lockers</p>
     <h1>Reserva en <em>4 pasos</em>.<br>Sin cuenta, sin app.</h1>
-    <p class="sub">Elige tu locker, deja tu bolsa y sigue tu pedido hasta que tu ropa vuelva limpia al mismo condominio.</p>
+    <p class="sub">Reserva desde el locker, deja tu bolsa y sigue tu pedido hasta que tu ropa vuelva limpia al mismo condominio.</p>
     <div class="avail" aria-label="Condominios disponibles">
       <span class="mono" style="margin-right:2px">Disponible hoy en</span>
       <span class="pill"><i></i>Urban</span><span class="pill"><i></i>Homelife</span><span class="pill"><i></i>Lux</span><span class="pill" id="pmore"></span>
@@ -338,12 +338,12 @@ p,.club>span,.club .chk span,.howto li,.sheet li,.ben div,.note span,.tl li>div>
         <button type="button" class="opt dashed" id="nocondo" aria-pressed="false">Mi condominio no aparece</button>
 
         <div id="lkwrap" hidden>
-          <p class="lbl" id="l-lk">Elige un locker libre <span class="tag">Demo</span></p>
+          <p class="lbl" id="l-lk">Elige el locker vacío frente a ti</p>
           <div class="lockers" id="lockers" role="group" aria-labelledby="l-lk"></div>
           <div class="legend" aria-hidden="true"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span><span><i class="s"></i>Tu locker</span></div>
-          <p class="help">Después de reservar, deja tu bolsa en ese locker y ciérralo.</p>
+          <p class="help">Reserva solo cuando estés frente al locker: abre uno vacío, deja tu bolsa y ciérralo. Así nadie te lo gana ni lo ocupa otra reserva.</p><label class="chk" id="herew" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.45"><input type="checkbox" id="here" style="margin-top:3px;width:20px;height:20px;flex:none"><span>Estoy en el condominio, frente al locker, y dejaré mi bolsa ahora mismo en un locker vacío.</span></label>
         </div>
-        <div class="howto" id="howto" hidden><p class="mono">Cómo usar tu locker</p><ol><li>Escanea el QR general del locker (el mismo en todos).</li><li>Elige tu condominio y el número de tu locker, y reserva.</li><li>Deja tu bolsa y cierra con una clave de 3 dígitos que elijas tú (solo para dejarla).</li><li>Cuando tu ropa esté lista, te enviamos por WhatsApp una clave nueva para retirarla. ¿Dudas? Escríbenos desde el mismo enlace.</li></ol><p class="keyw"><b>Tus claves son solo tuyas.</b> No las compartas con nadie, ni con YaEstá®. Nunca te pediremos una clave por mensaje ni por llamada; solo te enviamos la de retiro.</p></div>
+        <div class="howto" id="howto" hidden><p class="mono">Cómo usar tu locker</p><ol><li>Escanea el QR general del locker (el mismo en todos).</li><li>Abre un locker vacío, elige su número aquí y reserva desde ahí mismo.</li><li>Deja tu bolsa y cierra con una clave de 3 dígitos que elijas tú (solo para dejarla).</li><li>Cuando tu ropa esté lista, te enviamos por WhatsApp una clave nueva para retirarla. ¿Dudas? Escríbenos desde el mismo enlace.</li></ol><p class="keyw"><b>Tus claves son solo tuyas.</b> No las compartas con nadie, ni con YaEstá®. Nunca te pediremos una clave por mensaje ni por llamada; solo te enviamos la de retiro.</p></div>
 
         <div class="nocov" id="nocov" hidden>
           <h3>Aún no llegamos a tu condominio</h3>
@@ -488,7 +488,7 @@ var SVC=[
 ];
 var WINS=[{id:'m',t:'8:00 – 12:00',end:12,l:'Mañana'},{id:'t',t:'12:00 – 18:00',end:18,l:'Tarde'},{id:'n',t:'18:00 – 21:00',end:21,l:'Noche'}];
 
-var S={step:1,condo:null,locker:null,qr:false,svc:null,qty:null,day:null,win:null,name:'',wa:'',apt:'',email:'',terms:false,promo:false,ncName:'',ncWa:'',ncRol:'residente',ncSent:false,done:false,os:null,useFree:false,code:'',joinNow:false,cterms:false,sub:'pending'};
+var S={step:1,condo:null,locker:null,here:false,qr:false,svc:null,qty:null,day:null,win:null,name:'',wa:'',apt:'',email:'',terms:false,promo:false,ncName:'',ncWa:'',ncRol:'residente',ncSent:false,done:false,os:null,useFree:false,code:'',joinNow:false,cterms:false,sub:'pending'};
 var hot=window.claude&&window.claude.hot;
 function persist(){try{hot&&hot.snapshot&&hot.snapshot(function(){return S})}catch(e){}}
 
@@ -554,6 +554,7 @@ function renderCondos(){
  if(has){var c=condo(),g='';for(var n=1;n<=16;n++){var busy=c.busy.indexOf(n)>-1;
   g+='<button type="button" class="lk" data-lk="'+n+'" '+(busy?'disabled ':'')+'aria-pressed="'+(S.locker===n)+'" aria-label="Locker '+n+(busy?', ocupado':', libre')+'"><b>'+n+'</b><small>'+(S.locker===n?'Tuyo':(busy?'Ocupado':'Libre'))+'</small></button>'}
   $('#lockers').innerHTML=g}
+ var hw=$('#herew'),hc=$('#here');if(hw){hw.hidden=!!S.qr;hw.style.display=S.qr?'none':'flex'}if(hc)hc.checked=!!S.here;
  $('#qrb').hidden=!S.qr;$('#howto').hidden=!S.qr;
  if(S.qr)$('#qrt').textContent='Escaneaste el QR del locker';
  $('#nc-ok').hidden=!S.ncSent;$('#nc-form').hidden=S.ncSent}
@@ -652,7 +653,8 @@ function hint(msg){var h=$('#hint');h.hidden=!msg;h.textContent=msg||''}
 function canGo(){
  if(S.step===1){if(!S.condo){hint('Elige tu condominio para continuar.');return false}
   if(S.condo==='otro'){hint('Déjanos tu contacto arriba y te avisamos cuando lleguemos.');return false}
-  if(!S.locker){hint('Elige un locker libre para continuar.');return false}}
+  if(!S.locker){hint('Elige el número del locker vacío que vas a usar.');return false}
+  if(!S.qr&&!S.here){hint('Confirma que estás frente al locker para continuar. Las reservas se hacen en el condominio.');return false}}
  if(S.step===2){if(!S.svc){hint('Elige un servicio para continuar.');return false}
   var s=svc();if(s.kind!=='kg'&&!S.qty){hint(s.id==='edredon'?'Elige la medida de tu edredón.':'Elige cuántas unidades.');return false}}
  
@@ -670,7 +672,7 @@ function post(p){return new Promise(function(ok,ko){
   .then(ok).catch(function(e){clearTimeout(tm);ko(e)})})}
 var BK={kg:'YaEstá 🧥 Lavandería por Kg. [Ropa]',toallas:'YaEstá 🧺 Lavandería por Kg. [Toallas y Sábanas]',edredon:'YaEstá 🛏️ Lavado de Edredones',zapatillas:'YaEstá 👟 Lavado de Zapatillas',camisas:'YaEstá 👔 Lavado y Planchado [Camisas y blusas]'};
 function payload(){var c=condo(),s=svc(),e=estimate(),o=opt(s);
- return {tipo:'reserva',servicioBk:BK[s?s.id:'']||'',variante:o?o.l:'',rid:rid(),condominio:c?c.name:'',condominioId:c?c.id:'',locker:String(S.locker||''),servicio:s?s.id:'',servicioNombre:s?s.name:'',cantidad:String(S.qty||''),plazo:S.day||'a',
+ return {tipo:'reserva',servicioBk:BK[s?s.id:'']||'',variante:o?o.l:'',rid:rid(),condominio:c?c.name:'',condominioId:c?c.id:'',locker:String(S.locker||''),presente:!!(S.here||S.qr),servicio:s?s.id:'',servicioNombre:s?s.name:'',cantidad:String(S.qty||''),plazo:S.day||'a',
   nombre:S.name.trim(),whatsapp:S.wa,depto:S.apt.trim(),correo:S.email.trim(),totalEstimado:e?String(e.v):'',aceptaTerminos:!!S.terms,avisos:!!S.promo,clubAfiliar:!!S.joinNow,clubAceptaCondiciones:!!S.cterms,web:hp()}}
 function failBox(show){var f=$('#failbox');if(!f)return;f.hidden=!show;if(!show)return;
  var c=condo(),s=svc(),b='Hola YaEstá, quiero reservar.%0ACondominio: '+encodeURIComponent(c?c.name:'')+'%0ALocker: '+(S.locker||'')+'%0AServicio: '+encodeURIComponent(s?s.name:'')+'%0ANombre: '+encodeURIComponent(S.name)+'%0AWhatsApp: '+S.wa+'%0ADepartamento: '+encodeURIComponent(S.apt);
@@ -684,9 +686,10 @@ function reset(){var me=loadMe();S={rid:null,step:1,condo:null,locker:null,qr:fa
 var cq=document.getElementById('cq');cq.addEventListener('input',renderList);
 document.addEventListener('click',function(ev){
  var t=ev.target.closest('button');if(!t)return;
- if(t.id==='csel-chg'){S.condo=null;S.locker=null;S.qr=false;hint('');renderCondos();renderSum();persist();return}
- if(t.hasAttribute('data-condo')){S.condo=t.getAttribute('data-condo');saveCondo(S.condo);S.locker=null;S.qr=false;hint('');renderCondos();renderSum();persist();return}
- if(t.id==='nocondo'){S.condo='otro';S.locker=null;S.qr=false;hint('');renderCondos();renderSum();persist();return}
+ if(t.id==='csel-chg'){S.condo=null;S.locker=null;S.here=false;S.qr=false;hint('');renderCondos();renderSum();persist();return}
+ if(t.hasAttribute('data-condo')){S.condo=t.getAttribute('data-condo');saveCondo(S.condo);S.locker=null;S.here=false;S.qr=false;hint('');renderCondos();renderSum();persist();return}
+ if(t.id==='nocondo'){S.condo='otro';S.locker=null;S.here=false;S.qr=false;hint('');renderCondos();renderSum();persist();return}
+ if(t.id==='here'){S.here=t.checked;hint('');persist();return}
  if(t.hasAttribute('data-lk')){S.locker=+t.getAttribute('data-lk');hint('');renderCondos();renderSum();persist();return}
  if(t.closest&&t.closest('[data-when]')){S.day=t.closest('[data-when]').getAttribute('data-when');renderDays();renderSum();persist();return}
  if(t.hasAttribute('data-svc')){S.svc=t.getAttribute('data-svc');var s=svc();S.qty=null;if(s.kind!=='kg')S.useFree=false;hint('');renderSvcs();renderDays();renderClub();renderClub2();renderSum();persist();return}
@@ -751,7 +754,7 @@ function syncCondos(){var ep=window.YAESTA_ENDPOINT;if(!ep||!/^https:\/\//.test(
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
  fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({tipo:'condominios'}),signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);
   if(!j||!j.ok||!j.lista)return;var nu=[];j.lista.split(';').forEach(function(it){var p=it.split('|');if(p[0]&&p[0].trim()){var id=slug(p[0]),old=CONDOS.filter(function(x){return x.id===id})[0];nu.push({id:id,name:p[0].trim(),d:(p[1]||'').trim(),busy:old?old.busy:(DB.lockers[id]||[]),demo:old?old.demo:false})}});
-  if(!nu.length)return;CONDOS=nu;if(S.condo&&!condo()){S.condo=null;S.locker=null;S.qr=false;if(S.step>1)S.step=1}renderAll()}).catch(function(){clearTimeout(tm)})}
+  if(!nu.length)return;CONDOS=nu;if(S.condo&&!condo()){S.condo=null;S.locker=null;S.here=false;S.qr=false;if(S.step>1)S.step=1}renderAll()}).catch(function(){clearTimeout(tm)})}
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 try{syncCondos()}catch(e){}
 })();
