@@ -745,9 +745,9 @@ function start(data){
  if(data&&typeof data==='object'&&data.step){for(var k in S){if(k in data)S[k]=data[k]}}
  else{try{var q=new URLSearchParams(location.search),c=q.get('c'),l=parseInt(q.get('l'),10);
   var cc=CONDOS.filter(function(x){return x.id===c})[0];
-  if(cc&&l>=1&&l<=16&&cc.busy.indexOf(l)<0){S.condo=c;S.locker=l;S.qr=true;S.step=2}}catch(e){}}
+  if(cc&&l>=1&&l<=16&&cc.busy.indexOf(l)<0){S.condo=c;S.locker=l;S.qr=true;S.step=2}else if(cc){S.condo=c}else if(c==='otro'){S.condo='otro'}}catch(e){}}
   var me=loadMe();if(me&&!S.name&&!S.wa){S.name=me.name||'';S.wa=me.wa||'';S.apt=me.apt||'';S.email=me.email||''}
- renderAll();var fg=$('#forget');if(fg)fg.hidden=!(S.name&&loadMe());persist()}
+ renderAll();var fg=$('#forget');if(fg)fg.hidden=!(S.name&&loadMe());persist();try{if(new URLSearchParams(location.search).get('club')==='1')setTimeout(function(){openSheet('join')},400)}catch(e){}}
 function slug(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
 function syncCondos(){var ep=window.YAESTA_ENDPOINT;if(!ep||!/^https:\/\//.test(ep)||!window.fetch)return;
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
