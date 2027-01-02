@@ -308,7 +308,7 @@ p,.club>span,.club .chk span,.howto li,.sheet li,.ben div,.note span,.tl li>div>
   <div class="hero">
     <p class="mono">Lavandería con lockers</p>
     <h1>Reserva en <em>4 pasos</em>.<br>Sin cuenta, sin app.</h1>
-    <p class="sub">Reserva desde el locker, deja tu bolsa y sigue tu pedido hasta que tu ropa vuelva limpia al mismo condominio.</p>
+    <p class="sub">Deja tu ropa en un locker, reserva con su número y sigue tu pedido hasta que tu ropa vuelva limpia al mismo condominio.</p>
     <div class="avail" aria-label="Condominios disponibles">
       <span class="mono" style="margin-right:2px">Disponible hoy en</span>
       <span class="pill"><i></i>Urban</span><span class="pill"><i></i>Homelife</span><span class="pill"><i></i>Lux</span><span class="pill" id="pmore"></span>
@@ -338,12 +338,12 @@ p,.club>span,.club .chk span,.howto li,.sheet li,.ben div,.note span,.tl li>div>
         <button type="button" class="opt dashed" id="nocondo" aria-pressed="false">Mi condominio no aparece</button>
 
         <div id="lkwrap" hidden>
-          <p class="lbl" id="l-lk">Elige el locker vacío frente a ti</p>
+          <p class="lbl" id="l-lk">¿En qué locker dejaste tu ropa?</p>
           <div class="lockers" id="lockers" role="group" aria-labelledby="l-lk"></div>
           <div class="legend" aria-hidden="true"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span><span><i class="s"></i>Tu locker</span></div>
-          <p class="help">Reserva solo cuando estés frente al locker: abre uno vacío, deja tu bolsa y ciérralo. Así nadie te lo gana ni lo ocupa otra reserva.</p><label class="chk" id="herew" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.45"><input type="checkbox" id="here" style="margin-top:3px;width:20px;height:20px;flex:none"><span>Estoy en el condominio, frente al locker, y dejaré mi bolsa ahora mismo en un locker vacío.</span></label>
+          <p class="help">Primero abre un locker vacío, deja tu ropa y ciérralo con tu clave de 3 dígitos. Luego elige aquí su número. Si un locker no abre, está ocupado: prueba con otro.</p>
         </div>
-        <div class="howto" id="howto" hidden><p class="mono">Cómo usar tu locker</p><ol><li>Escanea el QR general del locker (el mismo en todos).</li><li>Abre un locker vacío, elige su número aquí y reserva desde ahí mismo.</li><li>Deja tu bolsa y cierra con una clave de 3 dígitos que elijas tú (solo para dejarla).</li><li>Cuando tu ropa esté lista, te enviamos por WhatsApp una clave nueva para retirarla. ¿Dudas? Escríbenos desde el mismo enlace.</li></ol><p class="keyw"><b>Tus claves son solo tuyas.</b> No las compartas con nadie, ni con YaEstá®. Nunca te pediremos una clave por mensaje ni por llamada; solo te enviamos la de retiro.</p></div>
+        <div class="howto" id="howto" hidden><p class="mono">Cómo usar tu locker</p><ol><li>Escanea el QR general del locker (el mismo en todos).</li><li>Abre un locker vacío, deja tu ropa y ciérralo.</li><li>Indica aquí el número del locker y reserva.</li><li>Deja tu bolsa y cierra con una clave de 3 dígitos que elijas tú (solo para dejarla).</li><li>Cuando tu ropa esté lista, te enviamos por WhatsApp una clave nueva para retirarla. ¿Dudas? Escríbenos desde el mismo enlace.</li></ol><p class="keyw"><b>Tus claves son solo tuyas.</b> No las compartas con nadie, ni con YaEstá®. Nunca te pediremos una clave por mensaje ni por llamada; solo te enviamos la de retiro.</p></div>
 
         <div class="nocov" id="nocov" hidden>
           <h3>Aún no llegamos a tu condominio</h3>
@@ -406,7 +406,7 @@ p,.club>span,.club .chk span,.howto li,.sheet li,.ben div,.note span,.tl li>div>
       <!-- CONFIRMACIÓN -->
       <section class="panel done" id="done" aria-labelledby="td" hidden>
         <div class="ok-h"><span class="ok-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="mono">Reserva confirmada</p><h2 id="td" tabindex="-1">Ya está, <span id="d-name">—</span></h2></div></div>
-        <div class="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b id="d-next">Deja tu bolsa en el locker</b><span>Ciérralo con una clave de 3 dígitos que elijas tú (solo para dejar la bolsa). Si la dejas de lunes a viernes hasta la 1:00 p.&nbsp;m., o el sábado hasta las 12:00 p.&nbsp;m., la recogemos ese mismo día.</span></div></div>
+        <div class="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b id="d-next">Tu ropa está en el locker</b><span>Asegúrate de haberlo cerrado con tu clave de 3 dígitos. Si la dejaste de lunes a viernes hasta la 1:00 p.&nbsp;m., o el sábado hasta las 12:00 p.&nbsp;m., la recogemos ese mismo día.</span></div></div>
         <div class="ticket">
           <div class="id"><span class="mono">Tu pedido</span><strong id="d-id">OS-0000</strong></div>
           <div class="sum" id="d-sum"></div>
@@ -630,7 +630,7 @@ function clubCard(){var st=S.sub;
  return '<div class="club" style="margin-top:14px;border-color:#FECB07"><b>Un último paso: activa tu Club</b>Paga '+money(FEE)+' con tu tarjeta para activar la suscripción. Con eso este pedido lleva 10% menos y suma tu primer sello.<button type="button" class="btn pri" id="club-pay" style="width:100%;margin-top:12px">Recibir enlace de pago · '+money(FEE)+'</button><p class="cap" style="margin:10px 0 0">El pago se hace en una página segura de pago: tus datos de tarjeta nunca pasan por YaEstá®. Si no lo haces ahora, te enviamos el enlace por WhatsApp.</p></div>'}
 function renderDone(){var c=condo(),s=svc(),e=estimate(),r=ready();
  $('#d-name').textContent=S.name.split(' ')[0]||'gracias';
- $('#d-next').textContent='Deja tu bolsa en el locker '+S.locker+' de '+c.name;
+ $('#d-next').textContent='Tu ropa está en el locker '+S.locker+' de '+c.name;
  $('#d-id').textContent=S.os;
  var row=function(k,v){return '<div class="r"><dt>'+k+'</dt><dd>'+v+'</dd></div>'};
  var fr=freeOn();
@@ -653,8 +653,7 @@ function hint(msg){var h=$('#hint');h.hidden=!msg;h.textContent=msg||''}
 function canGo(){
  if(S.step===1){if(!S.condo){hint('Elige tu condominio para continuar.');return false}
   if(S.condo==='otro'){hint('Déjanos tu contacto arriba y te avisamos cuando lleguemos.');return false}
-  if(!S.locker){hint('Elige el número del locker vacío que vas a usar.');return false}
-  if(!S.qr&&!S.here){hint('Confirma que estás frente al locker para continuar. Las reservas se hacen en el condominio.');return false}}
+  if(!S.locker){hint('Indica el número del locker donde dejaste tu ropa.');return false}}
  if(S.step===2){if(!S.svc){hint('Elige un servicio para continuar.');return false}
   var s=svc();if(s.kind!=='kg'&&!S.qty){hint(s.id==='edredon'?'Elige la medida de tu edredón.':'Elige cuántas unidades.');return false}}
  
@@ -672,7 +671,7 @@ function post(p){return new Promise(function(ok,ko){
   .then(ok).catch(function(e){clearTimeout(tm);ko(e)})})}
 var BK={kg:'YaEstá 🧥 Lavandería por Kg. [Ropa]',toallas:'YaEstá 🧺 Lavandería por Kg. [Toallas y Sábanas]',edredon:'YaEstá 🛏️ Lavado de Edredones',zapatillas:'YaEstá 👟 Lavado de Zapatillas',camisas:'YaEstá 👔 Lavado y Planchado [Camisas y blusas]'};
 function payload(){var c=condo(),s=svc(),e=estimate(),o=opt(s);
- return {tipo:'reserva',servicioBk:BK[s?s.id:'']||'',variante:o?o.l:'',rid:rid(),condominio:c?c.name:'',condominioId:c?c.id:'',locker:String(S.locker||''),presente:!!(S.here||S.qr),servicio:s?s.id:'',servicioNombre:s?s.name:'',cantidad:String(S.qty||''),plazo:S.day||'a',
+ return {tipo:'reserva',servicioBk:BK[s?s.id:'']||'',variante:o?o.l:'',rid:rid(),condominio:c?c.name:'',condominioId:c?c.id:'',locker:String(S.locker||''),servicio:s?s.id:'',servicioNombre:s?s.name:'',cantidad:String(S.qty||''),plazo:S.day||'a',
   nombre:S.name.trim(),whatsapp:S.wa,depto:S.apt.trim(),correo:S.email.trim(),totalEstimado:e?String(e.v):'',aceptaTerminos:!!S.terms,avisos:!!S.promo,clubAfiliar:!!S.joinNow,clubAceptaCondiciones:!!S.cterms,web:hp()}}
 function failBox(show){var f=$('#failbox');if(!f)return;f.hidden=!show;if(!show)return;
  var c=condo(),s=svc(),b='Hola YaEstá, quiero reservar.%0ACondominio: '+encodeURIComponent(c?c.name:'')+'%0ALocker: '+(S.locker||'')+'%0AServicio: '+encodeURIComponent(s?s.name:'')+'%0ANombre: '+encodeURIComponent(S.name)+'%0AWhatsApp: '+S.wa+'%0ADepartamento: '+encodeURIComponent(S.apt);
